@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="gate.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>HALO × 723–727 Migration — Proposed List</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#141416;--panel:#232327;--panel2:#2c2c31;--edge:#3a3a40;--red:#A32734;--red2:#c93a48;--pink:#F2A3B3;--gold:#d9a93a;--green:#3fae6a;--amber:#e0a02f;--blue:#7fa6d6;--txt:#ecebe8;--mut:#9a9aa2}
+*{box-sizing:border-box}
+body{margin:0;color:var(--txt);font-family:'Roboto Condensed',sans-serif;background:radial-gradient(ellipse 900px 380px at 50% -80px,#5a141d 0%,#2a0f13 45%,var(--bg) 75%) no-repeat,var(--bg)}
+.wrap{max-width:900px;margin:0 auto;padding:16px 12px 60px}
+header .tag{font-family:Oswald;font-size:12px;letter-spacing:3px;color:var(--pink)}
+header h1{font-family:Oswald;font-size:28px;letter-spacing:2px;margin:2px 0 4px;line-height:1.05}
+header p{margin:0;color:var(--mut);font-size:14px}
+header a{color:var(--pink)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:14px 0}
+.card{background:var(--panel);border:1px solid var(--edge);border-radius:10px;padding:10px}
+.card b{display:block;font-family:Oswald;font-size:24px}
+.card span{color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:1px}
+.bar{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.bar .lbl{width:100%;font-size:11px;letter-spacing:2px;color:var(--mut);text-transform:uppercase;margin-top:4px}
+button{font-family:Oswald;font-size:14px;letter-spacing:1px;background:var(--panel2);color:var(--txt);border:1px solid var(--edge);border-radius:20px;padding:6px 12px;cursor:pointer}
+button.on{background:var(--red);border-color:var(--red2)}
+input{flex:1;min-width:160px;background:var(--panel);border:1px solid var(--edge);color:var(--txt);border-radius:20px;padding:7px 12px;font-family:inherit;font-size:14px}
+.note{background:var(--panel);border-left:3px solid var(--amber);border-radius:6px;padding:10px 12px;font-size:13px;color:#d8d6d0;margin:10px 0}
+.note.warn{border-left-color:var(--red2)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{position:sticky;top:0;background:#1b1b1e;font-family:Oswald;font-weight:400;letter-spacing:1px;color:var(--mut);text-align:right;padding:8px 6px;border-bottom:1px solid var(--edge);cursor:pointer;white-space:nowrap}
+th.l,td.l{text-align:left}
+th.s{color:var(--pink)}
+td{padding:7px 6px;border-bottom:1px solid #2a2a2f;text-align:right;white-space:nowrap}
+td.name{max-width:180px;overflow:hidden;text-overflow:ellipsis}
+tr.cut td{border-top:2px dashed var(--red2)}
+.al{font-family:Oswald;font-size:11px;padding:2px 6px;border-radius:4px}
+.al.HALO{background:#4a1820;color:var(--pink)}
+.al.MIG{background:#1d2c42;color:var(--blue)}
+.st{font-family:Oswald;font-size:11px;padding:2px 7px;border-radius:10px;letter-spacing:.5px}
+.st.in{background:#1f3b2a;color:#8fe0ab}
+.st.ein{background:#3d3214;color:#f1c766}
+.st.eout{background:#3d2614;color:#f0a35e}
+.st.sec{background:#1d2c42;color:var(--blue)}
+.st.lock{background:#1f3b2a;color:#8fe0ab;border:1px solid #3fae6a}
+.st.out{background:#2c2c31;color:var(--mut)}
+.low{color:var(--red2)}
+.flag{font-size:10px;color:var(--mut);margin-left:4px}
+.tblwrap{overflow-x:auto;background:var(--panel);border:1px solid var(--edge);border-radius:10px}
+footer{color:var(--mut);font-size:12px;margin-top:14px;line-height:1.5}
+@media(max-width:560px){td,th{font-size:12px;padding:6px 4px}td.name{max-width:110px}.al{font-size:0;padding:2px 5px}.al::before{content:attr(data-s);font-size:11px}.st{font-size:10px;padding:2px 5px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="tag">[HALO] × 723–727 MIGRATION (FSKN) · STATE 727</div>
+  <h1>PROPOSED ALLIANCE LIST</h1>
+  <p>All 38 players of the migration group join HALO. The other 62 slots go to current HALO players by arena power. AMPS data of Dec 18, 2026.</p>
+</header>
+
+<div class="cards" id="cards"></div>
+
+<div class="bar"><span class="lbl">From</span>
+  <button data-al="all" class="on">All</button><button data-al="HALO">HALO</button><button data-al="MIG">Migration</button>
+</div>
+<div class="bar"><span class="lbl">Show</span>
+  <button data-v="all" class="on">All</button><button data-v="main">HALO 100</button><button data-v="second">Second alliance</button><button data-v="eval">Candidates to evaluate</button><button data-v="farm">Farms</button>
+</div>
+<div class="bar"><span class="lbl">Sort</span>
+  <button data-s="arena" class="on">Arena</button><button data-s="mig">Migration score</button><button data-s="vs">AvA</button><button data-s="name">Name</button>
+  <input id="q" placeholder="Search player…">
+</div>
+
+<div class="tblwrap"><table>
+<thead><tr>
+  <th data-s="rank">#</th><th class="l" data-s="name">Player</th><th class="l">From</th><th class="l">Rank</th>
+  <th data-s="arena">Arena</th><th data-s="mig">Mig. score</th><th data-s="vs">AvA</th><th class="l">Status</th>
+</tr></thead>
+<tbody id="tb"></tbody>
+</table></div>
+
+<div class="note"><b>This is the written data only.</b> What the numbers can't show still matters: how available a player is, how much they help, whether they keep the alliance chat alive, SvS and Canyon attendance, and warrior vs. farm play style. Leaders should weigh that player by player, above all for the <i>candidates to evaluate</i>.</div>
+<div class="note warn" id="flags"></div>
+
+<footer id="method"></footer>
+</div>
+
+<script>
+const SLOTS = 100, EVAL_EACH = 10, VS_MIN = 20;
+const st = {al:'all', v:'all', s:'arena', dir:-1, q:''};
+let rows = [];
+
+function parseCSV(t){
+  const lines = t.replace(/\r/g,'').split('\n').filter(l => l.trim());
+  const split = l => { const o=[]; let c='', q=false;
+    for (const ch of l){ if(ch=='"'){q=!q;continue} if(ch==','&&!q){o.push(c);c='';continue} c+=ch } o.push(c); return o; };
+  const h = split(lines[0]);
+  return lines.slice(1).map(l => { const v = split(l), r = {}; h.forEach((k,i)=>r[k]=(v[i]??'').trim()); return r; });
+}
+const num = v => (v === '' || v == null || isNaN(+v)) ? null : +v;
+const M = v => v == null ? '—' : v.toFixed(1) + 'M';
+
+function build(data){
+  const all = data.map(r => ({name:r.Player, mig:r.Origin==='MIG', tag:r.Tag, rk:r.Rank, arena:num(r.ArenaM), arenaEst:r.ArenaEst==='1',
+    score:num(r.MigScoreM), scoreReal:r.MigScoreReal==='1', vs:num(r.VSM), group:r.Group}));
+  const byArena = (a,b) => (b.arena??0)-(a.arena??0);
+  const main = all.filter(r=>r.group==='main').sort(byArena), sec = all.filter(r=>r.group==='second').sort(byArena), farm = all.filter(r=>r.group==='farm').sort(byArena);
+  main.forEach(r => r.status = r.mig ? 'lock' : 'in');
+  sec.forEach(r => r.status = 'sec'); farm.forEach(r => r.status = 'out');
+  main.filter(r=>!r.mig).slice(-EVAL_EACH).forEach(r => r.eval = true);
+  sec.slice(0, EVAL_EACH).forEach(r => r.eval = true);
+  [...main, ...sec, ...farm].forEach((r,i) => r.rank = i+1);
+  return {all, main, sec, farm};
+}
+
+const LABEL = {lock:'IN · migration', in:'IN', sec:'2ND', out:'FARM · OUT'};
+
+function render(){
+  const q = st.q.toLowerCase();
+  let list = rows.all.filter(r =>
+    (st.al === 'all' || (st.al === 'MIG') === r.mig) &&
+    (st.v === 'all' || st.v === r.group || (st.v === 'eval' && r.eval)) &&
+    (!q || r.name.toLowerCase().includes(q)));
+  const key = {arena:r=>-r.rank, mig:r=>r.score??-1, vs:r=>r.vs??-1, rank:r=>r.rank, name:r=>r.name.toLowerCase()}[st.s];
+  list.sort((a,b) => { const x=key(a), y=key(b); return (x<y?-1:x>y?1:0) * st.dir; });
+  const tb = document.getElementById('tb'); tb.textContent = '';
+  let prev = null;
+  for (const r of list){
+    const tr = document.createElement('tr');
+    if (st.s === 'arena' && st.dir === -1 && prev && prev !== r.group) tr.className = 'cut';
+    prev = r.group;
+    const c = (txt, cls) => { const td = document.createElement('td'); if (cls) td.className = cls; td.textContent = txt; tr.appendChild(td); return td; };
+    c(r.rank);
+    const n = c(r.name, 'l name'); n.title = r.name;
+    if (r.eval){ const s=document.createElement('span'); s.className='flag'; s.textContent='eval'; n.appendChild(s); }
+    const a = c('', 'l'); const sp = document.createElement('span'); sp.className = 'al ' + (r.mig?'MIG':'HALO');
+    sp.textContent = r.mig ? r.tag : 'HALO'; sp.dataset.s = r.mig ? 'M' : 'H'; a.appendChild(sp);
+    c(r.rk, 'l');
+    c((r.arenaEst?'≈':'') + M(r.arena));
+    c((r.scoreReal?'':'≈') + M(r.score));
+    c(r.mig ? 'n/a' : M(r.vs), !r.mig && (r.vs ?? 0) < VS_MIN ? 'low' : '');
+    const s = c('', 'l'); const b = document.createElement('span'); b.className = 'st ' + r.status; b.textContent = LABEL[r.status]; s.appendChild(b);
+    tb.appendChild(tr);
+  }
+  document.querySelectorAll('th').forEach(th => th.classList.toggle('s', th.dataset.s === st.s));
+}
+
+function cards(){
+  const {all, main, sec, farm} = rows, sum = a => a.reduce((t,r)=>t+(r.arena??0),0);
+  const haloNow = all.filter(r=>!r.mig);
+  const data = [
+    [main.length, 'HALO 100'], [main.filter(r=>r.mig).length, 'From migration'], [main.filter(r=>!r.mig).length, 'Current HALO kept'],
+    [sec.length, 'Second alliance'], [farm.length, 'Farms out'],
+    [(sum(haloNow)/1000).toFixed(1)+'B → '+(sum(main)/1000).toFixed(1)+'B', 'HALO arena now → new']
+  ];
+  const el = document.getElementById('cards'); el.textContent = '';
+  for (const [v,l] of data){ const d=document.createElement('div'); d.className='card'; const b=document.createElement('b'); b.textContent=v; const s=document.createElement('span'); s.textContent=l; d.append(b,s); el.appendChild(d); }
+  const lowIn = main.filter(r=>!r.mig && (r.vs??0) < VS_MIN).sort((a,b)=>(a.vs??0)-(b.vs??0));
+  const highOut = sec.filter(r=>(r.vs??0) >= 30).sort((a,b)=>(b.vs??0)-(a.vs??0));
+  document.getElementById('flags').textContent =
+    `To review: active players in the second alliance (AvA 30M+): ${highOut.map(r=>r.name+' '+M(r.vs)).join(', ')}. ` +
+    `Players in HALO with low AvA (under ${VS_MIN}M): ${lowIn.map(r=>r.name+' '+M(r.vs)).join(', ')}.`;
+  document.getElementById('method').textContent =
+    `Rule: the 38 players of the 723–727 migration group all join HALO (it is all or nothing). The other ${main.filter(r=>!r.mig).length} slots go to current HALO players by arena power, the only figure both lists share. ` +
+    `Farm accounts stay out. A cap of ${SLOTS} per alliance is assumed. Candidates to evaluate = the last ${EVAL_EACH} current HALO players in and the first ${EVAL_EACH} in the second alliance. ` +
+    `Migration score: real for the migration players (their list). For HALO players it is estimated from arena (≈, mean error about 3M), because the AMPS has no hero or vehicle data; it is a reference, not for deciding tiers. ` +
+    `HALO data: AMPS capture of Dec 18, 2026. Migration data: "723 - 727 Migration" list.`;
+}
+
+async function load(){
+  const r = await fetch('players.csv?v=' + Date.now());
+  rows = build(parseCSV(await r.text()));
+  cards(); render();
+}
+
+document.querySelectorAll('[data-al]').forEach(b => b.onclick = () => { st.al = b.dataset.al; document.querySelectorAll('[data-al]').forEach(x=>x.classList.toggle('on', x===b)); render(); });
+document.querySelectorAll('[data-v]').forEach(b => b.onclick = () => { st.v = b.dataset.v; document.querySelectorAll('[data-v]').forEach(x=>x.classList.toggle('on', x===b)); render(); });
+document.querySelectorAll('[data-s]').forEach(b => b.onclick = () => {
+  const s = b.dataset.s; st.dir = (st.s === s) ? -st.dir : (s === 'name' || s === 'rank' ? 1 : -1); st.s = s;
+  document.querySelectorAll('.bar [data-s]').forEach(x=>x.classList.toggle('on', x.dataset.s===s)); render(); });
+document.getElementById('q').oninput = e => { st.q = e.target.value; render(); };
+load();
+</script>
+</body>
+</html>

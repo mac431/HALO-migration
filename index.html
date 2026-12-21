@@ -75,7 +75,7 @@ footer{color:var(--mut);font-size:12px;margin-top:14px;line-height:1.5}
 <header>
   <div class="tag">[HALO] × 723–727 MIGRATION (FSKN) · STATE 727</div>
   <h1>PROPOSED ALLIANCE LIST</h1>
-  <p>All 38 players of the migration group join HALO. The other 62 slots go to current HALO players by arena power. AMPS data of Dec 18, 2026.</p>
+  <p id="lead">The confirmed players of the migration group join HALO. The other slots go to current HALO players by arena power. Migration list of Dec 21, 2026 (confirmed only); AMPS data of Dec 18, 2026.</p>
 </header>
 
 <div class="cards" id="cards"></div>
@@ -197,10 +197,11 @@ function cards(){
     `To review: active players in the second alliance (AvA 30M+): ${highOut.map(r=>r.name+' '+M(r.vs)).join(', ')}. ` +
     `Players in HALO with low AvA (under ${VS_MIN}M): ${lowIn.map(r=>r.name+' '+M(r.vs)).join(', ')}.`;
   document.getElementById('method').textContent =
-    `Rule: the 38 players of the 723–727 migration group all join HALO (it is all or nothing). The other ${main.filter(r=>!r.mig).length} slots go to current HALO players by arena power, the only figure both lists share. ` +
+    `Rule: the ${main.filter(r=>r.mig).length} confirmed players of the 723–727 migration group (list of Dec 21) all join HALO (it is all or nothing). The other ${main.filter(r=>!r.mig).length} slots go to current HALO players by arena power, the only figure both lists share. ` +
     `Farm accounts stay out. A cap of ${SLOTS} per alliance is assumed. Candidates to evaluate = the last ${EVAL_EACH} current HALO players in and the first ${EVAL_EACH} in the second alliance. ` +
     `Migration score: real for the migration players (their list). For HALO players it is estimated from arena (≈, mean error about 3M), because the AMPS has no hero or vehicle data; it is a reference, not for deciding tiers. ` +
-    `HALO data: AMPS capture of Dec 18, 2026. Migration data: "723 - 727 Migration" list.`;
+    `HALO data: AMPS capture of Dec 18, 2026. Migration data: "723 - 727 Migration" list, confirmed players of Dec 21, 2026.`;
+  document.getElementById('lead').textContent = `All ${main.filter(r=>r.mig).length} confirmed players of the migration group join HALO. The other ${main.filter(r=>!r.mig).length} slots go to current HALO players by arena power. Migration list of Dec 21, 2026; AMPS data of Dec 18, 2026.`;
 }
 
 function vcount(r){ const v = votes[r.name]; return v ? v.in.length + v.out.length : 0; }

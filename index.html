@@ -43,6 +43,7 @@ tr.cut td{border-top:2px dashed var(--red2)}
 .st.eout{background:#3d2614;color:#f0a35e}
 .st.sec{background:#1d2c42;color:var(--blue)}
 .st.lock{background:#1f3b2a;color:#8fe0ab;border:1px solid #3fae6a}
+.st.left{background:#3a1a1a;color:#ff8a95}
 .st.out{background:#2c2c31;color:var(--mut)}
 .low{color:var(--red2)}
 .flag{font-size:10px;color:var(--mut);margin-left:4px}
@@ -65,7 +66,7 @@ footer{color:var(--mut);font-size:12px;margin-top:14px;line-height:1.5}
   <button data-al="all" class="on">All</button><button data-al="HALO">HALO</button><button data-al="MIG">Migration</button>
 </div>
 <div class="bar"><span class="lbl">Show</span>
-  <button data-v="all" class="on">All</button><button data-v="main">HALO 100</button><button data-v="second">Second alliance</button><button data-v="eval">Candidates to evaluate</button><button data-v="farm">Farms</button>
+  <button data-v="all" class="on">All</button><button data-v="main">HALO 100</button><button data-v="second">Second alliance</button><button data-v="eval">Candidates to evaluate</button><button data-v="farm">Farms</button><button data-v="left">Left</button>
 </div>
 <div class="bar"><span class="lbl">Sort</span>
   <button data-s="arena" class="on">Arena</button><button data-s="mig">Migration score</button><button data-s="vs">AvA</button><button data-s="name">Name</button>
@@ -105,16 +106,16 @@ function build(data){
   const all = data.map(r => ({name:r.Player, mig:r.Origin==='MIG', tag:r.Tag, rk:r.Rank, arena:num(r.ArenaM), arenaEst:r.ArenaEst==='1',
     score:num(r.MigScoreM), scoreReal:r.MigScoreReal==='1', vs:num(r.VSM), group:r.Group}));
   const byArena = (a,b) => (b.arena??0)-(a.arena??0);
-  const main = all.filter(r=>r.group==='main').sort(byArena), sec = all.filter(r=>r.group==='second').sort(byArena), farm = all.filter(r=>r.group==='farm').sort(byArena);
+  const main = all.filter(r=>r.group==='main').sort(byArena), sec = all.filter(r=>r.group==='second').sort(byArena), farm = all.filter(r=>r.group==='farm').sort(byArena), left = all.filter(r=>r.group==='left').sort(byArena);
   main.forEach(r => r.status = r.mig ? 'lock' : 'in');
-  sec.forEach(r => r.status = 'sec'); farm.forEach(r => r.status = 'out');
+  sec.forEach(r => r.status = 'sec'); farm.forEach(r => r.status = 'out'); left.forEach(r => r.status = 'left');
   main.filter(r=>!r.mig).slice(-EVAL_EACH).forEach(r => r.eval = true);
   sec.slice(0, EVAL_EACH).forEach(r => r.eval = true);
-  [...main, ...sec, ...farm].forEach((r,i) => r.rank = i+1);
-  return {all, main, sec, farm};
+  [...main, ...sec, ...farm, ...left].forEach((r,i) => r.rank = i+1);
+  return {all, main, sec, farm, left};
 }
 
-const LABEL = {lock:'IN · migration', in:'IN', sec:'2ND', out:'FARM · OUT'};
+const LABEL = {lock:'IN · migration', in:'IN', sec:'2ND', out:'FARM · OUT', left:'LEFT'};
 
 function render(){
   const q = st.q.toLowerCase();
@@ -147,11 +148,11 @@ function render(){
 }
 
 function cards(){
-  const {all, main, sec, farm} = rows, sum = a => a.reduce((t,r)=>t+(r.arena??0),0);
+  const {all, main, sec, farm, left} = rows, sum = a => a.reduce((t,r)=>t+(r.arena??0),0);
   const haloNow = all.filter(r=>!r.mig);
   const data = [
     [main.length, 'HALO 100'], [main.filter(r=>r.mig).length, 'From migration'], [main.filter(r=>!r.mig).length, 'Current HALO kept'],
-    [sec.length, 'Second alliance'], [farm.length, 'Farms out'],
+    [sec.length, 'Second alliance'], [farm.length, 'Farms out'], [left.length, 'Left / not playing'],
     [(sum(haloNow)/1000).toFixed(1)+'B → '+(sum(main)/1000).toFixed(1)+'B', 'HALO arena now → new']
   ];
   const el = document.getElementById('cards'); el.textContent = '';
